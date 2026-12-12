@@ -1,0 +1,39 @@
+{
+  "name": "kl-timetable-pwa",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "vite",
+    "prebuild": "node scripts/generate-version.js",
+    "build": "vite build && node scripts/seo-pages.js && node scripts/publish-assets.mjs",
+    "build:analyze": "vite build --mode analyze",
+    "preview": "vite preview",
+    "lint": "eslint .",
+    "optimize": "node scripts/optimize-assets.js",
+    "build:pwa": "vite build && node scripts/seo-pages.js"
+  },
+  "dependencies": {
+    "axios": "^1.11.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "react-head": "^3.4.2",
+    "react-icons": "^5.5.0",
+    "react-router-dom": "^7.7.1",
+    "vite-plugin-pwa": "^1.0.2"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.30.1",
+    "@types/react": "^19.1.8",
+    "@types/react-dom": "^19.1.6",
+    "@vitejs/plugin-react": "^4.6.0",
+    "eslint": "^9.30.1",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "eslint-plugin-react-refresh": "^0.4.20",
+    "globals": "^16.3.0",
+    "vite": "^7.0.4"
+  }
+}

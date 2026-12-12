@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="google-site-verification" content="b1ww7V0Dm6eUVowULkuEppwL-2IOohl5aKReS4BqZQo" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>KLU Student Utility Portal — Timetable & Academic Tools</title>
+    <meta name="description" content="Independent KLU student utility portal for timetables, ERP guidance, attendance calculations, CGPA estimates, and academic resources." />
+    <meta name="keywords" content="KLU Student Utility Portal, KLU Timetable, KL University Timetable, KLU ERP, KLU CGPA Calculator, KL University CGPA Calculator, KLU Attendance Calculator, KL University Attendance Calculator, KLU SGPA Calculator" />
+    <link rel="canonical" href="https://klu-student.vercel.app/" />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:title" content="KLU Student Utility Portal — Timetable & Academic Tools" />
+    <meta property="og:description" content="Independent tools for KL University students: timetables, attendance, CGPA estimates, ERP guidance, and resources." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://klu-student.vercel.app/" />
+    <meta property="og:image" content="https://klu-student.vercel.app/maskable_icon_x512.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="KLU Student Utility Portal" />
+    <meta name="twitter:description" content="Independent timetable and academic tools for KL University students." />
+    <meta name="twitter:image" content="https://klu-student.vercel.app/maskable_icon_x512.png" />
+    <meta name="theme-color" content="#0c0e12" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="KLU ST" />
+    <meta name="application-name" content="KLU Student Utility Portal" />
+    <meta name="msapplication-TileColor" content="#0c0e12" />
+    <meta name="msapplication-config" content="none" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "KLU Student Utility Portal",
+        "alternateName": "KL ST",
+        "url": "https://klu-student.vercel.app/",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Any (Progressive Web App)",
+        "description": "Independent PWA for KL University students: view timetable data, track attendance, estimate SGPA and CGPA, and access ERP guidance.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+        "inLanguage": "en-IN",
+        "audience": { "@type": "EducationalAudience", "educationalRole": "student" }
+      }
+    </script>
+    <link rel="apple-touch-icon" href="/icon-v2-192.png" />
+    <link rel="apple-touch-icon" sizes="192x192" href="/icon-v2-192.png" />
+    <link rel="apple-touch-icon" sizes="512x512" href="/icon-v2-512.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <style>
+      /* Painted before any script loads: the app's own background and mark,
+         so launch never shows a white page or placeholder text. */
+      html, body { margin: 0; background: #0c0e12; }
+      .boot {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        background: #0c0e12;
+      }
+      .boot__tile {
+        width: 64px;
+        height: 64px;
+        display: grid;
+        place-items: center;
+        border-radius: 18px;
+        background: linear-gradient(145deg,#c9f8df,#a9eccd);
+        color: #17241d;
+        font: 700 24px/1 system-ui, -apple-system, "Segoe UI", sans-serif;
+        letter-spacing: -0.02em;
+        animation: boot-in 0.4s cubic-bezier(0.2, 0, 0, 1) both;
+      }
+      @keyframes boot-in {
+        from { opacity: 0; transform: scale(0.9); }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <!-- Replaced by React on mount -->
+      <div class="boot" aria-label="Loading KL ST"><div class="boot__tile">KL</div></div>
+    </div>
+    <noscript>
+      <main style="font-family: sans-serif; color: #f5f7f8; padding: 32px 20px; max-width: 640px; margin: 0 auto;">
+        <h1>KLU Student Utility Portal — Academic Tools</h1>
+        <p>
+          This independent KLU student utility portal helps students find timetable,
+          attendance, CGPA, ERP guidance, and academic resource information.
+          Sign in with your ERP credentials to see your weekly timetable,
+          current and next class, attendance percentage with LTPS weighting,
+          grades, and friends' timetables.
+        </p>
+        <p>
+          No sign-up needed for the
+          <a href="https://klu-student.vercel.app/kl-attendance-calculator" style="color: #f5f7f8;">KL Attendance Calculator</a>
+          — check your attendance percentage, weighted average, and how many
+          classes you can safely miss. This app needs JavaScript to run.
+        </p>
+      </main>
+    </noscript>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

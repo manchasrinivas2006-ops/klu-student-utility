@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://klu-student.vercel.app/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://klu-student.vercel.app/kl-attendance-calculator</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url><loc>https://klu-student.vercel.app/erp-guide</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://klu-student.vercel.app/cgpa-calculator</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://klu-student.vercel.app/attendance-calculator</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://klu-student.vercel.app/student-resources</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://klu-student.vercel.app/student-resources/how-to-calculate-cgpa</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://klu-student.vercel.app/student-resources/how-to-calculate-attendance</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://klu-student.vercel.app/student-resources/erp-access-guide</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://klu-student.vercel.app/about</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://klu-student.vercel.app/contact</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://klu-student.vercel.app/privacy-policy</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://klu-student.vercel.app/terms-and-conditions</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://klu-student.vercel.app/disclaimer</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
+</urlset>

@@ -1,0 +1,19 @@
+User-agent: *
+Allow: /
+
+Disallow: /api/
+Disallow: /home
+Disallow: /timetable
+Disallow: /attendance
+Disallow: /grades
+Disallow: /internals
+Disallow: /outpass
+Disallow: /handouts
+Disallow: /nanar
+Disallow: /exam
+Disallow: /profile
+Disallow: /subjects
+Disallow: /maddys
+Disallow: /settings
+
+Sitemap: https://klu-student.vercel.app/sitemap.xml

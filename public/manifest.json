@@ -1,0 +1,87 @@
+{
+  "name": "KLU Student Utility Portal",
+  "short_name": "KLU ST",
+  "description": "Independent KL University student tools for timetables, attendance, CGPA, ERP guidance, and academic resources",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0c0e12",
+  "theme_color": "#0c0e12",
+  "orientation": "portrait-primary",
+  "scope": "/",
+  "prefer_related_applications": false,
+  "related_applications": [],
+  "icons": [
+    {
+      "src": "/maskable_icon_x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/maskable_icon_x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": [
+    "education",
+    "productivity"
+  ],
+  "lang": "en",
+  "dir": "ltr",
+  "shortcuts": [
+    {
+      "name": "Today",
+      "short_name": "Today",
+      "description": "What's on now and next",
+      "url": "/home",
+      "icons": [
+        {
+          "src": "/icon-v2-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Week timetable",
+      "short_name": "Week",
+      "description": "Your full week",
+      "url": "/timetable",
+      "icons": [
+        {
+          "src": "/icon-v2-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Attendance",
+      "short_name": "Attendance",
+      "description": "Percentages and bunk planner",
+      "url": "/attendance",
+      "icons": [
+        {
+          "src": "/icon-v2-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Exams",
+      "short_name": "Exams",
+      "description": "Exam dates and seating",
+      "url": "/exam",
+      "icons": [
+        {
+          "src": "/icon-v2-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}

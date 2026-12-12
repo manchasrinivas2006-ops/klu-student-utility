@@ -1,0 +1,10 @@
+{
+  "active": true,
+  "title": "🛠️",
+  "message": "It's time to say goodbye to this UI.\nIt's been good, and I know some of you really love it, so I hope the change won't disappoint you.\nBut I guess a little refreshment every year is necessary.\nWe're planning to roll out the new UI in a few days!",
+  "bugSweep": {
+    "active": false,
+    "campaignId": "sweep-2026-09-28",
+    "durationHours": 24
+  }
+}
