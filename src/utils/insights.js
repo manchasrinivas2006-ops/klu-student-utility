@@ -1,10 +1,4 @@
-/**
- * "Smart" lines for the Today screen: what the day looks like, how long you are
- * free, room changes and exams coming up. Pure functions over data the app
- * already has (timetable state, seating plan); nothing is fetched.
- */
 import { formatTimeStr } from "./slotTimes";
-import { formatDuration } from "./schedule";
 
 const readJson = (key, fallback) => {
   try {
@@ -15,15 +9,11 @@ const readJson = (key, fallback) => {
   }
 };
 
-const building = (room) => ((room || "").match(/^[A-Za-z]+/) || [""])[0].toUpperCase();
-
-const overlapsLunch = (fromMin, toMin) => fromMin < 14 * 60 + 30 && toMin > 11 * 60 + 30;
-
 const dayWord = (offset) => (offset === 0 ? "today" : offset === 1 ? "tomorrow" : `in ${offset} days`);
 
 /**
  * @returns {Array<{id, icon, tone, title, text}>} at most `limit` lines, most useful first.
- *   icon: free | room | exam | day | done
+ *   icon: exam | day | done
  *   tone: good | warn | info
  */
 export function buildInsights(state, { now = new Date(), limit = 3 } = {}) {
@@ -32,7 +22,7 @@ export function buildInsights(state, { now = new Date(), limit = 3 } = {}) {
   const lines = [];
   const add = (priority, line) => lines.push({ priority, ...line });
 
-  const { current, next, blocks, ahead, nowMin } = state;
+  const { blocks, ahead } = state;
   const hhmm = (time) => formatTimeStr(time, format);
 
   // ── exams that are close ──
@@ -56,70 +46,6 @@ export function buildInsights(state, { now = new Date(), limit = 3 } = {}) {
         text: `${exam.course_code}${room}${exam.time_slot ? ` · slot ${exam.time_slot}` : ""}`,
       });
     });
-
-  // ── free time before the next class ──
-  if (!current && next) {
-    const gap = next.startMin - nowMin;
-    const long = gap >= 45;
-    if (long) {
-      add(75, {
-        id: "free",
-        icon: "free",
-        tone: "info",
-        title: `Free for ${formatDuration(gap)}`,
-        text: overlapsLunch(nowMin, next.startMin)
-          ? `Until ${hhmm(next.start)}. Lunch window, then ${next.title}.`
-          : `Until ${hhmm(next.start)}, then ${next.title}.`,
-      });
-    }
-  }
-
-  // ── a break right after the current class ──
-  if (current && next) {
-    const gap = next.startMin - current.endMin;
-    if (gap >= 30) {
-      add(65, {
-        id: "free",
-        icon: "free",
-        tone: "info",
-        title: `${formatDuration(gap)} free after this`,
-        text: overlapsLunch(current.endMin, next.startMin)
-          ? `${hhmm(current.end)} to ${hhmm(next.start)}. Good time for lunch.`
-          : `${hhmm(current.end)} to ${hhmm(next.start)}.`,
-      });
-    }
-  }
-
-  // ── room changes ──
-  const from = current || null;
-  const to = next || null;
-  if (from && to && from.room && to.room && from.room !== to.room) {
-    const sameBlock = building(from.room) === building(to.room);
-    const gap = to.startMin - from.endMin;
-    if (!sameBlock) {
-      add(80, {
-        id: "room",
-        icon: "room",
-        tone: "warn",
-        title: `Room change: ${from.room} → ${to.room}`,
-        text:
-          gap < 20
-            ? `Different block and only ${formatDuration(gap)} between classes. Head over a little early.`
-            : `A different block from where you are now.`,
-      });
-    }
-  } else if (!current && next?.room) {
-    const last = [...blocks].reverse().find((b) => b.status === "done" && b.room);
-    if (last && building(last.room) !== building(next.room) && next.startMin - nowMin < 25) {
-      add(60, {
-        id: "room",
-        icon: "room",
-        tone: "info",
-        title: `${next.title} is in ${next.room}`,
-        text: `That's a different block from your last class (${last.room}).`,
-      });
-    }
-  }
 
   // ── the shape of the day ──
   if (blocks.length > 0) {

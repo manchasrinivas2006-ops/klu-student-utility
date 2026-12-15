@@ -41,7 +41,7 @@
       ]
     },
     {
-      "source": "/(home|attendance|timetable|grades|internals|outpass|handouts|nanar|exam|profile|subjects|maddys)(/.*)?",
+      "source": "/(home|attendance|timetable|grades|internals|outpass|handouts|nanar|exam|profile|subjects|maddys|settings)(/.*)?",
       "headers": [
         {
           "key": "X-Robots-Tag",

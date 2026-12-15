@@ -10,10 +10,9 @@ export default function NeoLogin() {
 
   return (
     <div className="np-screen st-login">
-      <Title>KLU ERP Login | KLU Student Timetable & Academic Tools</Title>
-      <Meta name="description" content="Sign in to the independent KLU Student Utility Portal to access ERP-linked timetable, attendance, grades, and academic tools." />
-      <Meta name="keywords" content="KLU ERP login, KL University timetable, KLU attendance, KLU student portal" />
-      <Meta name="robots" content="noindex, follow" />
+      <Title>KL Timetable &amp; Attendance Calculator | KL ST</Title>
+      <Meta name="description" content="Check your KL University weekly timetable, class times and rooms with KL ST. Track attendance and internal marks or use the free attendance calculator without signing in." />
+      <Meta name="robots" content="index, follow" />
       <HeadLink rel="canonical" href="https://klu-student.vercel.app/" />
       <main className="np-shell">
         <header>
@@ -21,8 +20,8 @@ export default function NeoLogin() {
             <span className="np-topbar__tile" aria-hidden="true">KL</span>
             <span className="st-brand-word">KL ST<small>Student Space</small></span>
           </div>
-          <h1>Student Workspace</h1>
-          <p>Access your timetable, attendance and grades from KL ERP.</p>
+          <h1>KL Timetable</h1>
+          <p>Check your weekly class schedule, rooms, attendance and internal marks from KL University ERP.</p>
         </header>
         <section className="st-signin" aria-labelledby="signin-heading">
           <h2 id="signin-heading">Student sign-in</h2>
@@ -30,8 +29,14 @@ export default function NeoLogin() {
         </section>
 
         <p className="np-foot">
-          Just need the numbers? <Link to="/kl-attendance-calculator">Open the attendance calculator</Link>
+          <Link to="/kl-attendance-calculator">Use the attendance calculator</Link> without signing in.
         </p>
+        <section className="st-guide">
+          <h2>How to check your KL timetable</h2>
+          <p>Select your academic year and semester before signing in. Today shows your current and next classes with room numbers. Open Weekly timetable to plan the rest of your week.</p>
+          <p>If a class is missing, check that you selected the right semester and confirm any changes in the <Link to="/erp-guide">official ERP portal using our guide</Link>.</p>
+          <p>KL ST is an independent student tool. Explore the <Link to="/cgpa-calculator">CGPA calculator</Link> and <Link to="/student-resources">student guides</Link>.</p>
+        </section>
       </main>
     </div>
   );

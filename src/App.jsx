@@ -1,5 +1,5 @@
-import React, { lazy, Suspense, useEffect, useState } from "react";
-import { HeadProvider } from "react-head";
+import React, { lazy, Suspense, useEffect } from "react";
+import { HeadProvider, Title } from "react-head";
 import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { hasExamSeating } from "./utils/slotTimes";
 import { SyncProvider } from "./contexts/SyncContext";
@@ -80,6 +80,7 @@ function App() {
 
   return (
     <HeadProvider>
+        <Title>KL ST | Student Workspace</Title>
         <SyncProvider>
           <Router>
             <GoogleAnalytics />

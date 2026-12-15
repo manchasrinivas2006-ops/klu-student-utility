@@ -4,7 +4,8 @@ Allow: /
 Disallow: /api/
 Disallow: /home
 Disallow: /timetable
-Disallow: /attendance
+Disallow: /attendance$
+Disallow: /attendance/
 Disallow: /grades
 Disallow: /internals
 Disallow: /outpass
