@@ -71,7 +71,7 @@
       "headers": [
         {
           "key": "Cache-Control",
-          "value": "public, max-age=1800"
+          "value": "no-cache, must-revalidate"
         }
       ]
     },

@@ -8,17 +8,15 @@ import { useEffect } from "react";
  *   1. we ask the worker to check (cheap: one small request for sw.js),
  *   2. it downloads the whole new build in the background while the current
  *      one keeps running from cache,
- *   3. once everything is stored it takes over, and we swap to it at a moment
- *      the user can't notice: when the app goes to the background, or on the
- *      next launch. That reload is served entirely from cache, so it's instant
- *      even on a bad connection.
+ *   3. once the new worker takes over, refresh Today immediately or wait
+ *      for other screens to go into the background.
  *
  * Nothing here deletes caches — doing that forced a full re-download on the
  * very connection that was already slow. Workbox removes outdated files itself
  * once the new build is safely in place.
  */
 
-const CHECK_EVERY_MS = 15 * 60 * 1000;
+const CHECK_EVERY_MS = 5 * 60 * 1000;
 
 export function useAppUpdater() {
   useEffect(() => {
@@ -48,7 +46,12 @@ export function useAppUpdater() {
       }
       // The new build is fully cached and its worker is in control.
       updateReady = true;
-      applyWhenUnseen();
+      // Refresh the read-only Today view promptly. Leave forms and dialogs alone.
+      if (window.location.pathname === "/home" && !document.querySelector('dialog[open], [role="dialog"], input:focus, textarea:focus, [contenteditable]:focus')) {
+        reloadOnce();
+      } else {
+        applyWhenUnseen();
+      }
     };
 
     const checkForUpdate = async () => {

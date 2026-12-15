@@ -3377,3 +3377,8 @@ body.np-body .st-login button.np-btn:not(.np-btn--quiet):not(.np-btn--pink) {
 .st-login .st-guide h2 { font-size: 1.05rem; }
 .st-login .st-guide p { margin: 10px 0; color: #aab2bc; font-size: .9rem; line-height: 1.6; }
 .st-login .st-guide a { color: var(--np-acid); text-decoration: underline; }
+
+.st-login .st-guide details { border-bottom: 1px solid var(--np-line); }
+.st-login .st-guide summary { cursor: pointer; padding: 14px 0; font-size: .92rem; line-height: 1.45; }
+.st-login .st-guide summary::marker { color: var(--np-acid); }
+.st-login .st-guide details p { margin: 0 0 16px; }
