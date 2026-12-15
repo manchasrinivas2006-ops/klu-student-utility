@@ -12,20 +12,14 @@ import {
   MdFactCheck,
   MdPeople,
   MdEventNote,
-  MdSchedule,
-  MdInstallMobile,
-  MdFeedback,
-  MdInfo,
   MdLogout,
   MdPhotoCamera,
-  MdImage,
   MdExitToApp,
-  MdMeetingRoom,
   MdMenuBook,
 } from "react-icons/md";
 import NeoShell, { NeoModal } from "../Shell.jsx";
 import { NeoField, NeoSelect, NeoButton } from "../NeoKit.jsx";
-import { SettingsGroup, SettingsRow, Switch } from "../components/Settings.jsx";
+import { SettingsGroup, SettingsRow } from "../components/Settings.jsx";
 import {
   AVATARS,
   avatarUrl,
@@ -35,11 +29,8 @@ import {
   deviceImageSource,
   pinterestImageSource,
 } from "../utils/avatar.js";
-import { eventBackgroundEnabled, setEventBackgroundEnabled } from "../../utils/eventTheme.js";
 import AvatarCropper from "../components/AvatarCropper.jsx";
 import Toast from "../../components/Toast.jsx";
-import { BUILD_ID } from "../../utils/buildInfo.js";
-import { useInstallPrompt } from "../../hooks/useInstallPrompt.js";
 import {
   clearCookies,
   clearCredentials,
@@ -50,8 +41,7 @@ import { getCurrentAcademicYearOptions } from "../../config/api.js";
 import { clearInternals, internalsEnabled } from "../../utils/internals.js";
 import { clearHostelStatus, hostelEnabled, useHostelState } from "../../utils/hostel.js";
 import { outpassEnabled } from "../../utils/outpass.js";
-import { roomsEnabled } from "../../utils/rooms.js";
-import { hasExamSeating, hasCustomSlotTimes } from "../../utils/slotTimes";
+import { hasExamSeating } from "../../utils/slotTimes";
 import ClassTimingsSheet from "../components/ClassTimingsSheet.jsx";
 import { clearHandouts, handoutsEnabled } from "../../utils/handouts.js";
 import HostelCheckModal from "../components/HostelCheckModal.jsx";
@@ -65,14 +55,13 @@ const SEMESTER_NAMES = {
 
 export default function NeoProfile({ settings = false }) {
   const navigate = useNavigate();
-  const [, setTimingsTick] = useState(0); // re-reads the "Class timings" row after the sheet changes them
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [semester, setSemester] = useState("odd");
   const [academicYear, setAcademicYear] = useState("");
   const [yearOptions, setYearOptions] = useState([]);
   const [avatarSeed, setAvatarSeed] = useState(getAvatarSeed);
-  const [sheet, setSheet] = useState(null); // "account" | "semester" | "about" | "avatar" | "timings" | null
+  const [sheet, setSheet] = useState(null); // "account" | "semester" | "avatar" | "timings" | null
   const [params, setParams] = useSearchParams();
   // search and links can open a sheet directly: /profile?open=timings
   useEffect(() => {
@@ -89,21 +78,9 @@ export default function NeoProfile({ settings = false }) {
   const [avatarError, setAvatarError] = useState("");
   const [cropSrc, setCropSrc] = useState(""); // picture waiting to be cropped
   const fileInputRef = useRef(null);
-  const { canInstall, install } = useInstallPrompt();
   const [toast, setToast] = useState({ show: false, message: "", type: "success" });
   const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
-  const [timeFormat, setTimeFormat] = useState(
-    () => localStorage.getItem("time_format") || "12"
-  );
-  const [eventBg, setEventBg] = useState(eventBackgroundEnabled);
   const credsSnapshotRef = useRef({ username: "", password: "" });
-
-  // feedback state
-  const [showFeedback, setShowFeedback] = useState(false);
-  const [feedbackType, setFeedbackType] = useState("Bug/Issue");
-  const [description, setDescription] = useState("");
-  const [contact, setContact] = useState("");
-  const [isSubmitting, setIsSubmitting] = useState(false);
 
   useEffect(() => {
     const creds = getCredentials();
@@ -177,19 +154,6 @@ export default function NeoProfile({ settings = false }) {
     setToast({ show: true, message: "Profile picture updated.", type: "success" });
   };
 
-  const toggleEventBg = () =>
-    setEventBg((prev) => {
-      setEventBackgroundEnabled(!prev);
-      return !prev;
-    });
-
-  const toggleTimeFormat = () =>
-    setTimeFormat((prev) => {
-      const next = prev === "12" ? "24" : "12";
-      localStorage.setItem("time_format", next);
-      return next;
-    });
-
   const handleSaveCreds = () => {
     const snapshot = credsSnapshotRef.current;
     const credsChanged =
@@ -230,46 +194,6 @@ export default function NeoProfile({ settings = false }) {
     navigate("/");
   };
 
-  const handleFeedbackSubmit = async (e) => {
-    e.preventDefault();
-    if (!navigator.onLine) {
-      setToast({ show: true, message: "You are offline. Connect to send feedback.", type: "error" });
-      return;
-    }
-    if (!description.trim()) {
-      setToast({ show: true, message: "Description cannot be empty.", type: "error" });
-      return;
-    }
-
-    setIsSubmitting(true);
-
-    const formUrl = 'https://docs.google.com/forms/d/e/1FAIpQLSdaATurLdf2plEOpdDZNVAm4U8Ws7WLv4uu9LwmRBQM5LAUzg/formResponse';
-    const formData = new FormData();
-    formData.append('entry.1620430637', feedbackType);
-    formData.append('entry.1057660527', description);
-    const submittedContact = username ? `${contact}:${username}` : contact;
-    formData.append('entry.1959359017', submittedContact);
-
-    try {
-      await fetch(formUrl, {
-        method: 'POST',
-        mode: 'no-cors',
-        body: formData,
-      });
-
-      setShowFeedback(false);
-      setDescription("");
-      setContact("");
-      setFeedbackType("Bug/Issue");
-      setToast({ show: true, message: "Feedback sent. Thank you!", type: "success" });
-    } catch (error) {
-      console.error('Error submitting feedback:', error);
-      setToast({ show: true, message: "Failed to send feedback. Try again.", type: "error" });
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
-
   const savedId = credsSnapshotRef.current.username;
   const hostel = useHostelState();
   const profile = readProfile(savedId);
@@ -288,146 +212,83 @@ export default function NeoProfile({ settings = false }) {
   const [showHostelCheck, setShowHostelCheck] = useState(false);
   const showOutpass = Boolean(savedId) && outpassEnabled() && hostelEnabled() && hostel !== "no";
 
+  const logoutButton = (
+    <button type="button" className="profile-logout" onClick={() => setShowLogoutConfirm(true)}>
+      <MdLogout size={19} aria-hidden="true" /> Log out
+    </button>
+  );
+
   return (
     <NeoShell>
-      {!settings && <section className="profile-card np-profile-data"><button className="profile-avatar" aria-label="Change avatar" onClick={()=>setSheet("avatar")}>{profile?.name?.[0] || "K"}</button>
+      {settings ? logoutButton : <section className="profile-card np-profile-data"><button className="profile-avatar" aria-label="Change avatar" onClick={()=>setSheet("avatar")}>{profile?.name?.[0] || "K"}</button>
         <p className="eyebrow">YOUR ACCOUNT</p><h2>{profile?.name || "Student profile"}</h2><p className="subtle">{academicYear} · {SEMESTER_NAMES[semester]}</p>
         <dl>{fields.map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value || "Unavailable from ERP"}</dd></div>)}</dl>
-        <button className="secondary profile-logout" onClick={()=>setShowLogoutConfirm(true)}>Sign out of ERP</button>
+        {logoutButton}
       </section>}
-      <details className="academic-disclosure"><summary>{settings ? "More app settings" : "Account and study tools"}</summary>
-      {!settings && <>
+      {!settings && <details className="academic-disclosure">
+        <summary>Account and study tools</summary>
+        <SettingsGroup title="You">
+          <SettingsRow
+            icon={<MdPerson size={24} />}
+            title="Account"
+            description={savedId ? "ERP ID and password" : "Add your ERP ID and password"}
+            onClick={() => setSheet("account")}
+          />
+          <SettingsRow
+            icon={<MdCalendarMonth size={24} />}
+            title="Semester"
+            description={`${SEMESTER_NAMES[semester] || semester} · ${academicYear}`}
+            onClick={() => setSheet("semester")}
+          />
+          <SettingsRow
+            icon={<MdPeople size={24} />}
+            title="Docs"
+            description="Friends' timetables and attendance"
+            onClick={() => navigate("/maddys")}
+          />
+          {showOutpass && (
+            <SettingsRow
+              icon={<MdExitToApp size={24} />}
+              title="Outpass"
+              description="Hostel outpass requests"
+              onClick={() => (hostel === "yes" ? navigate("/outpass") : setShowHostelCheck(true))}
+            />
+          )}
+        </SettingsGroup>
 
-      <SettingsGroup title="You">
-        <SettingsRow
-          icon={<MdPerson size={24} />}
-          title="Account"
-          description={savedId ? "ERP ID and password" : "Add your ERP ID and password"}
-          onClick={() => setSheet("account")}
-        />
-        <SettingsRow
-          icon={<MdCalendarMonth size={24} />}
-          title="Semester"
-          description={`${SEMESTER_NAMES[semester] || semester} · ${academicYear}`}
-          onClick={() => setSheet("semester")}
-        />
-        <SettingsRow
-          icon={<MdPeople size={24} />}
-          title="Docs"
-          description="Friends' timetables and attendance"
-          onClick={() => navigate("/maddys")}
-        />
-        {showOutpass && (
+        <SettingsGroup title="Study">
           <SettingsRow
-            icon={<MdExitToApp size={24} />}
-            title="Outpass"
-            description="Hostel outpass requests"
-            onClick={() => (hostel === "yes" ? navigate("/outpass") : setShowHostelCheck(true))}
+            icon={<MdSchool size={24} />}
+            title="Grades"
+            description="CGPA, SGPA and marks"
+            onClick={() => navigate("/grades")}
           />
-        )}
-      </SettingsGroup>
-
-      <SettingsGroup title="Study">
-        <SettingsRow
-          icon={<MdSchool size={24} />}
-          title="Grades"
-          description="CGPA, SGPA and marks"
-          onClick={() => navigate("/grades")}
-        />
-        {internalsEnabled() && (
-          <SettingsRow
-            icon={<MdFactCheck size={24} />}
-            title="Internals"
-            description="Marks inside each course"
-            onClick={() => navigate("/internals")}
-          />
-        )}
-        {roomsEnabled() && (
-          <SettingsRow
-            icon={<MdMeetingRoom size={24} />}
-            title="Free rooms"
-            description="Ask Nanar which classrooms are empty"
-            onClick={() => navigate("/nanar")}
-          />
-        )}
-        {handoutsEnabled() && (
-          <SettingsRow
-            icon={<MdMenuBook size={24} />}
-            title="Handouts"
-            description="Syllabus, outcomes and plan for each course"
-            onClick={() => navigate("/handouts")}
-          />
-        )}
-        {hasExamSeating() && (
-          <SettingsRow
-            icon={<MdEventNote size={24} />}
-            title="Exams"
-            description="Exam dates and seating"
-            onClick={() => navigate("/exam")}
-          />
-        )}
-      </SettingsGroup>
-
-      </>}
-      {settings && <SettingsGroup title="App">
-        <SettingsRow
-          icon={<MdSchedule size={24} />}
-          title="24-hour time"
-          description={timeFormat === "24" ? "Showing 13:50" : "Showing 1:50 PM"}
-          role="switch"
-          aria-checked={timeFormat === "24"}
-          trailing={<Switch on={timeFormat === "24"} />}
-          onClick={toggleTimeFormat}
-        />
-        <SettingsRow
-          icon={<MdSchedule size={24} />}
-          title="Class timings"
-          description={hasCustomSlotTimes() ? "Your own times are on" : "Official KL timings"}
-          onClick={() => setSheet("timings")}
-        />
-        <SettingsRow
-          icon={<MdImage size={24} />}
-          title="Event backgrounds"
-          description="A subtle image behind Today during releases and events"
-          role="switch"
-          aria-checked={eventBg}
-          trailing={<Switch on={eventBg} />}
-          onClick={toggleEventBg}
-        />
-        {canInstall && (
-          <SettingsRow
-            icon={<MdInstallMobile size={24} />}
-            title="Install app"
-            description="Add KL ST to your home screen"
-            onClick={install}
-          />
-        )}
-        <SettingsRow
-          icon={<MdFeedback size={24} />}
-          title="Send feedback"
-          description="Report a bug or suggest an idea"
-          onClick={() => setShowFeedback(true)}
-        />
-        <SettingsRow
-          icon={<MdInfo size={24} />}
-          title="About"
-          description="KL ST · Student Space"
-          onClick={() => setSheet("about")}
-        />
-      </SettingsGroup>}
-
-      <SettingsGroup>
-        <SettingsRow
-          icon={<MdLogout size={24} />}
-          title="Log out"
-          description="Clears your data from this device"
-          danger
-          trailing={null}
-          onClick={() => setShowLogoutConfirm(true)}
-        />
-      </SettingsGroup>
-
-      </details>
+          {internalsEnabled() && (
+            <SettingsRow
+              icon={<MdFactCheck size={24} />}
+              title="Internals"
+              description="Marks inside each course"
+              onClick={() => navigate("/internals")}
+            />
+          )}
+          {handoutsEnabled() && (
+            <SettingsRow
+              icon={<MdMenuBook size={24} />}
+              title="Handouts"
+              description="Syllabus, outcomes and plan for each course"
+              onClick={() => navigate("/handouts")}
+            />
+          )}
+          {hasExamSeating() && (
+            <SettingsRow
+              icon={<MdEventNote size={24} />}
+              title="Exams"
+              description="Exam dates and seating"
+              onClick={() => navigate("/exam")}
+            />
+          )}
+        </SettingsGroup>
+      </details>}
       <HostelCheckModal
         open={showHostelCheck}
         onClose={() => setShowHostelCheck(false)}
@@ -524,7 +385,7 @@ export default function NeoProfile({ settings = false }) {
         )}
       </NeoModal>
 
-      <ClassTimingsSheet open={sheet === "timings"} onClose={() => setSheet(null)} onChanged={() => setTimingsTick((n) => n + 1)} />
+      <ClassTimingsSheet open={sheet === "timings"} onClose={() => setSheet(null)} />
 
       {/* semester sheet */}
       <NeoModal open={sheet === "semester"} title="Semester" onClose={() => setSheet(null)}>
@@ -557,57 +418,6 @@ export default function NeoProfile({ settings = false }) {
         <NeoButton type="button" onClick={() => setSheet(null)}>
           Done
         </NeoButton>
-      </NeoModal>
-
-      {/* about sheet */}
-      <NeoModal open={sheet === "about"} title="About" onClose={() => setSheet(null)}>
-        <p className="np-note">KL ST brings your timetable, attendance and assessments together. It connects to KL ERP through the timetable service and saves records on this device.</p>
-        <p className="np-note np-dim" style={{ marginTop: 14 }}>Build {BUILD_ID}</p>
-      </NeoModal>
-
-      {/* feedback modal */}
-      <NeoModal open={showFeedback} title="Send feedback" onClose={() => setShowFeedback(false)}>
-        <form onSubmit={handleFeedbackSubmit}>
-          <NeoSelect
-            id="np-fb-type"
-            label="What is this about?"
-            value={feedbackType}
-            onChange={(e) => setFeedbackType(e.target.value)}
-          >
-            <option>Bug/Issue</option>
-            <option>Suggestion/Idea</option>
-            <option>Other</option>
-          </NeoSelect>
-
-          <div className="np-field">
-            <div className="np-field__head">
-              <label className="np-field__label" htmlFor="np-fb-desc">Describe it</label>
-            </div>
-            <textarea
-              id="np-fb-desc"
-              className="np-field__input"
-              rows="5"
-              placeholder="Your feedback…"
-              value={description}
-              onChange={(e) => setDescription(e.target.value)}
-              required
-              style={{ resize: "vertical" }}
-            />
-          </div>
-
-          <NeoField
-            id="np-fb-contact"
-            label="Contact"
-            placeholder="Email or phone"
-            value={contact}
-            required
-            onChange={(e) => setContact(e.target.value)}
-          />
-
-          <NeoButton loading={isSubmitting} loadingText="Sending…">
-            Submit feedback
-          </NeoButton>
-        </form>
       </NeoModal>
 
       {/* logout confirm */}

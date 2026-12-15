@@ -242,7 +242,33 @@
 :where(.dashboard) .profile-card dl div { display: grid; grid-template-columns: minmax(140px, .7fr) 1.3fr; gap: 16px; padding: 14px 0; border-top: 1px solid var(--stroke); }
 :where(.dashboard) .profile-card dt { color: var(--muted); font-size: .77rem; }
 :where(.dashboard) .profile-card dd { margin: 0; font-size: .78rem; }
-.dashboard .profile-logout { display: inline-flex; align-items: center; gap: 8px; margin-top: 20px; }
+.dashboard .profile-logout {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 44px;
+  margin-top: 16px;
+  padding: 10px 20px;
+  border: 1px solid color-mix(in srgb, var(--red) 35%, transparent);
+  border-radius: 11px;
+  color: var(--red);
+  background: color-mix(in srgb, var(--red) 8%, var(--surface));
+  font-size: .9rem;
+  font-weight: 650;
+}
+.dashboard .profile-logout:hover {
+  border-color: var(--red);
+  background: color-mix(in srgb, var(--red) 15%, var(--surface));
+}
+.dashboard .academic-disclosure .np-setgroup__title {
+  font-size: 1.05rem;
+  letter-spacing: -.015em;
+  color: var(--text);
+}
+@media (max-width: 520px) {
+  .dashboard .profile-logout { width: 100%; }
+}
 :where(.dashboard) .settings-card .page-intro { margin-top: 0; }
 :where(.dashboard) .setting-row { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 18px 0; border-top: 1px solid var(--stroke); }
 :where(.dashboard) .setting-row strong { font-size: .83rem; font-weight: 630; }
