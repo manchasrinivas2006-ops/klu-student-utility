@@ -112,7 +112,7 @@ export default function NeoTimetable() {
   return (
     <NeoShell onRefresh={refreshTimetable} autoSyncing={autoSyncing}>
       <div className="timetable-toolbar">
-        <span className="week-range">{dateInThisWeek("Mon").toLocaleDateString(undefined,{month:"short",day:"numeric"})} ? {dateInThisWeek("Sun").toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"})}</span>
+        <span className="week-range">{dateInThisWeek("Mon").toLocaleDateString(undefined,{month:"short",day:"numeric"})} – {dateInThisWeek("Sun").toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"})}</span>
         <div className="header-actions"><div className="segmented-control">
           <button aria-pressed={!showTableView} onClick={() => setShowTableView(false)}>Day view</button>
           <button aria-pressed={showTableView} onClick={() => setShowTableView(true)}>Week view</button>

@@ -1,7 +1,8 @@
 import { readProfile } from "../../utils/profileCache";
+import { disconnectLms } from "../student-space/lms";
 import { loadInternals } from "../../utils/internals";
 import { attendancePolicy } from "../student-space/attendance-policy.mjs";
-import { policyLabel } from "../student-space/Attendance";
+import { policyLabel } from "../student-space/attendance-policy.mjs";
 import React, { useEffect, useRef, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import {
@@ -218,6 +219,7 @@ export default function NeoProfile({ settings = false }) {
   };
 
   const confirmLogout = () => {
+    disconnectLms();
     clearCredentials();
     clearCookies();
     clearInternals();

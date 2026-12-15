@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from "react";
 import { Title, Meta, Link as HeadLink } from "react-head";
 import { Link, useLocation } from "react-router-dom";
+import { attendance, formatNumber } from "../student-space/calculations.mjs";
 import "./PublicPages.css";
 
 const ERP_URL = "https://erp.kluniversity.in/";
@@ -195,7 +196,7 @@ function CgpaCalculator() {
     if (previousCredits !== "" || previousPoints !== "") {
       const pc = Number(previousCredits);
       const pp = Number(previousPoints);
-      if (!Number.isFinite(pc) || pc < 0 || !Number.isFinite(pp) || pp < 0 || pp > 10) {
+      if (!previousCredits || !previousPoints || !Number.isFinite(pc) || pc <= 0 || !Number.isFinite(pp) || pp < 0 || pp > 10) {
         return { error: "Enter valid previous total credits and a previous CGPA from 0 to 10." };
       }
       if (pc > 0) {
@@ -273,33 +274,14 @@ function AttendanceCalculatorPage() {
   const [result, setResult] = useState(null);
 
   const calculate = () => {
-    const a = Number(attended);
-    const t = Number(total);
-    const r = Number(target);
-    if (!Number.isInteger(a) || !Number.isInteger(t) || a < 0 || t <= 0 || a > t) {
-      setError("Enter whole numbers: attended must be at least 0 and no more than total classes.");
-      setResult(null);
-      return;
-    }
-    if (!Number.isFinite(r) || r <= 0 || r > 100) {
-      setError("Enter a target percentage greater than 0 and no more than 100.");
+    const stats = attendance(attended, total, target);
+    if (!stats?.percentage) {
+      setError("Enter whole class counts with a positive total, attended no higher than total, and a target above 0 and up to 100%.");
       setResult(null);
       return;
     }
     setError("");
-    const percentage = (a / t) * 100;
-    const ratio = r / 100;
-    let required = 0;
-    let impossible = false;
-    if (percentage >= r) required = 0;
-    else if (r === 100) impossible = true;
-    else {
-      const value = Math.ceil((ratio * t - a) / (1 - ratio));
-      required = value;
-      if (r === 100) impossible = true;
-    }
-    const maxMiss = percentage >= r ? Math.max(0, Math.floor((a - ratio * t) / ratio)) : 0;
-    setResult({ percentage, required, maxMiss, impossible });
+    setResult(stats);
   };
 
   const reset = () => { setAttended(""); setTotal(""); setTarget("75"); setError(""); setResult(null); };
@@ -307,7 +289,7 @@ function AttendanceCalculatorPage() {
   return (
     <ContentPage title="KLU Attendance Calculator" intro="Calculate your current percentage and attendance planning estimates. Actual requirements depend on the applicable university regulations.">
       <div className="public-calculator">
-        <div className="attendance-input-grid">
+        <div className="attendance-input-grid" onChange={() => { setResult(null); setError(""); }}>
           <label>Classes attended
             <input type="number" min="0" step="1" value={attended} onChange={(e) => setAttended(e.target.value)} />
           </label>
@@ -315,7 +297,7 @@ function AttendanceCalculatorPage() {
             <input type="number" min="1" step="1" value={total} onChange={(e) => setTotal(e.target.value)} />
           </label>
           <label>Target percentage
-            <input type="number" min="1" max="99" step="0.1" value={target} onChange={(e) => setTarget(e.target.value)} />
+            <input type="number" min="0.01" max="100" step="any" value={target} onChange={(e) => setTarget(e.target.value)} />
           </label>
         </div>
         <div className="calculator-actions">
@@ -325,13 +307,13 @@ function AttendanceCalculatorPage() {
         {error && <p className="calculator-error" role="alert">{error}</p>}
         {result && (
           <div className="calculator-result" aria-live="polite">
-            <strong>Current attendance: {result.percentage.toFixed(2)}%</strong>
-            {result.impossible ? (
-              <p>100% is mathematically impossible to reach unless every future class is attended and the required formula outcome matches current records.</p>
-            ) : result.required > 0 ? (
-              <p>Additional classes to attend consecutively: {result.required}.</p>
+            <strong>Current attendance: {formatNumber(result.percentage)}%</strong>
+            {result.needed === null ? (
+              <p>After a missed class, attendance cannot return to exactly 100%.</p>
+            ) : result.needed > 0n ? (
+              <p>Additional classes to attend consecutively: {String(result.needed)}.</p>
             ) : (
-              <p>Target already reached. Maximum additional classes that may be missed while maintaining the target: {result.maxMiss}.</p>
+              <p>Target already reached. Maximum additional classes that may be missed while maintaining the target: {String(result.misses)}.</p>
             )}
             <p>Formula: (Classes attended ÷ Total classes) × 100.</p>
             <p>For a target R, required future classes are ceil((R × T − A) ÷ (1 − R)).</p>
@@ -470,6 +452,8 @@ function PrivacyPage() {
       <p>ERP-linked features may store academic data and optional login/session values in browser local storage on the user's device. The website does not operate a separate account database.</p>
       <h2>ERP credentials</h2>
       <p>The ERP-linked app may send credentials to its configured backend service for ERP requests. Users should review deployment configuration and avoid using the service on shared devices.</p>
+      <h2>Optional KL LMS connection</h2>
+      <p>When you connect, this app forwards your University ID and separate LMS password to KL LMS for authentication. The app does not save the LMS password. An encrypted session cookie and a matching key on this device allow deadline updates for up to eight hours. Disconnect on Today or sign out to remove access on this device.</p>
       <h2>Analytics</h2>
       <p>If Google Analytics is configured, it may collect usage information described by Google's privacy practices. No analytics identifier is presented as guaranteed unless configured in the deployment.</p>
       <h2>Cookies and third parties</h2>

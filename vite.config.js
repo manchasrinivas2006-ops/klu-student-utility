@@ -3,16 +3,22 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 import fs from 'fs'
-import path from 'path'
+import process from 'node:process'
+import { fileURLToPath } from 'node:url'
+import lmsHandler from './api/lms.js'
+
+function mountLms(server) {
+  server.middlewares.use('/api/lms', lmsHandler)
+}
 
 let appBuildId = Date.now().toString(36)
 try {
-  const versionPath = path.resolve(__dirname, 'public/version.json')
+  const versionPath = fileURLToPath(new URL('./public/version.json', import.meta.url))
   if (fs.existsSync(versionPath)) {
     const raw = JSON.parse(fs.readFileSync(versionPath, 'utf-8'))
     if (raw.buildId) appBuildId = raw.buildId
   }
-} catch (e) {
+} catch {
   // fallback to runtime generated id
 }
 
@@ -33,6 +39,7 @@ export default defineConfig({
     __APP_BUILD_ID__: JSON.stringify(appBuildId),
   },
   plugins: [
+    { name: 'kl-lms', configureServer: mountLms, configurePreviewServer: mountLms },
     react(),
     VitePWA({
       registerType: 'autoUpdate',

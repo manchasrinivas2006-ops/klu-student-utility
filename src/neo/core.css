@@ -31,11 +31,11 @@
 
 /* ---------- base ---------- */
 
-html { background: var(--np-void); overscroll-behavior-y: none; touch-action: pan-x pan-y; }
+html { background: var(--np-void); overscroll-behavior-y: none; touch-action: manipulation; }
 
 body.np-body {
-  /* scrolling and swiping only: no pinch zoom, no double-tap zoom */
-  touch-action: pan-x pan-y;
+  /* Keep pinch zoom available alongside swipe navigation. */
+  touch-action: manipulation;
   overscroll-behavior-y: none;
 }
 
@@ -1233,7 +1233,7 @@ body.np-body button.np-day.is-today.is-active::after { background: var(--np-acid
   font: 700 11px/1 var(--np-font-ui);
 }
 
-.np-slot.is-done { opacity: 0.5; }
+.np-slot.is-done { opacity: 0.82; }
 
 .np-slot.is-live {
   background: var(--np-panel);
@@ -3268,7 +3268,7 @@ body.np-body button.np-btn:not(:disabled):hover { filter: brightness(1.08); }
 }
 
 .dashboard .workspace-event-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; z-index: -1; }
-.st-login { --np-void: #0c0e12; --np-well: #101319; --np-line: #2b3035; --np-acid: #b5f4d2; background: radial-gradient(ellipse at 68% -20%, rgb(181 244 210 / 7%), transparent 36rem), var(--np-void); }
+.st-login { --np-void: #0b1020; --np-well: #101629; --np-line: #314265; --np-acid: #aabbff; background: radial-gradient(ellipse at 68% -20%, rgb(100 118 255 / 24%), transparent 36rem), var(--np-void); }
 .st-login {
   min-height: 100dvh;
   align-items: center;
@@ -3295,7 +3295,7 @@ body.np-body button.np-btn:not(:disabled):hover { filter: brightness(1.08); }
   font-size: clamp(2.15rem, 7vw, 3.35rem);
   font-weight: 650;
   line-height: 1.02;
-  letter-spacing: -.07em;
+  letter-spacing: -.04em;
 }
 .st-login header p {
   max-width: 480px;
@@ -3309,8 +3309,8 @@ body.np-body button.np-btn:not(:disabled):hover { filter: brightness(1.08); }
   border: 1px solid rgb(255 255 255 / 8%);
   border-radius: 18px;
   background:
-    radial-gradient(circle at 100% 0, rgb(181 244 210 / 5%), transparent 16rem),
-    #161a21;
+    radial-gradient(circle at 100% 0, rgb(145 164 255 / 5%), transparent 16rem),
+    #151d33;
   box-shadow: 0 24px 60px rgb(0 0 0 / 24%), inset 0 1px rgb(255 255 255 / 3%);
 }
 .st-login .st-signin h2 {
@@ -3326,13 +3326,13 @@ body.np-body button.np-btn:not(:disabled):hover { filter: brightness(1.08); }
 .st-login .np-field__input {
   border-color: rgb(255 255 255 / 8%);
   border-radius: 10px;
-  background: #101319;
+  background: #101629;
   color: #f4f5f7;
   box-shadow: inset 0 1px rgb(255 255 255 / 2%);
 }
 .st-login .np-field__input:focus {
-  border-color: rgb(181 244 210 / 58%);
-  box-shadow: 0 0 0 3px rgb(181 244 210 / 8%);
+  border-color: rgb(145 164 255 / 58%);
+  box-shadow: 0 0 0 3px rgb(145 164 255 / 8%);
 }
 .st-login .np-field__label {
   color: #afb5bf;
@@ -3341,18 +3341,18 @@ body.np-body button.np-btn:not(:disabled):hover { filter: brightness(1.08); }
 }
 .st-login .np-topbar__tile,
 body.np-body .st-login button.np-btn:not(.np-btn--quiet):not(.np-btn--pink) {
-  color: #17241d;
-  background: #b5f4d2;
-  box-shadow: 0 12px 28px rgb(181 244 210 / 10%);
+  color: white;
+  background: #5360d8;
+  box-shadow: 0 12px 28px rgb(145 164 255 / 10%);
 }
 .st-login .np-foot {
   margin-top: 22px;
-  color: #7f8794;
+  color: #aab7d2;
   text-transform: none;
   letter-spacing: 0;
 }
 .st-login .np-foot a {
-  color: #b5f4d2;
+  color: #aabbff;
   text-decoration: none;
 }
 .st-login .np-foot a:hover {
@@ -3382,3 +3382,6 @@ body.np-body .st-login button.np-btn:not(.np-btn--quiet):not(.np-btn--pink) {
 .st-login .st-guide summary { cursor: pointer; padding: 14px 0; font-size: .92rem; line-height: 1.45; }
 .st-login .st-guide summary::marker { color: var(--np-acid); }
 .st-login .st-guide details p { margin: 0 0 16px; }
+.st-login .lms-option { display: grid; gap: 12px; }
+.st-login .lms-option > label { display: flex; align-items: center; gap: 8px; font-size: .82rem; cursor: pointer; }
+.st-login .lms-option input[type="checkbox"] { width: 16px; height: 16px; flex-shrink: 0; accent-color: var(--np-acid); }

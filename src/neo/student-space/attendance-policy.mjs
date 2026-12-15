@@ -51,3 +51,17 @@ export function componentName(value) {
   const name = String(value ?? '').trim().toLowerCase();
   return Object.keys(LTPS).find((type) => type.toLowerCase() === name || LTPS[type].toLowerCase() === name);
 }
+
+export const weightLabel = (weight) => weight == null ? '—' : `${Number(weight) * 100}%`;
+
+export function policyLabel(policy, profile) {
+  const appliedPolicy = policy ?? ATTENDANCE_POLICIES[1];
+  const missingDepartment = !String(profile?.department ?? '').trim()
+    || /^(UNKNOWN(?: DEPARTMENT)?|DEPARTMENT UNAVAILABLE|UNAVAILABLE(?: FROM ERP)?|NOT AVAILABLE|NOT DETECTED)$/i
+      .test(String(profile.department).trim());
+  const label = appliedPolicy.id === 'klvza-cse-1' ? 'CSE-1 LTPS' : 'Standard LTPS';
+  const fallback = appliedPolicy.id !== 'klvza-cse-1' && missingDepartment ? ' (Default)' : '';
+  const weights = Object.keys(LTPS)
+    .map((type) => `${LTPS[type]} ${weightLabel(appliedPolicy.weights[type])}`).join(' · ');
+  return `${label}${fallback} · Application-configured · ${weights}`;
+}

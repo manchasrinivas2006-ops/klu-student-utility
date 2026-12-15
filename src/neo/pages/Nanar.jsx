@@ -164,7 +164,7 @@ export default function Nanar() {
       .slice(0, 3);
     const others = block ? counts.filter((entry) => entry.block !== block && entry.count > 0).slice(0, 5) : [];
     return { list, floors: groupByFloor(list), nearby, others };
-  }, [step, rooms, dayIdx, start, stop, block, length, counts]);
+  }, [step, rooms, dayIdx, start, stop, block, length, counts, SLOTS]);
 
   const reset = () => {
     setDay(null);

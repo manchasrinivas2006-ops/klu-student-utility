@@ -25,7 +25,7 @@ export default function NeoLogin() {
         </header>
         <section className="st-signin" aria-labelledby="signin-heading">
           <h2 id="signin-heading">Student sign-in</h2>
-          <LoginForm onSuccess={() => navigate("/home", { replace: true })} />
+          <LoginForm offerLms onSuccess={() => navigate("/home", { replace: true })} />
         </section>
 
         <p className="np-foot">

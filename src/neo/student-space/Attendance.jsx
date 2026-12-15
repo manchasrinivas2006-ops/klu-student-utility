@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ATTENDANCE_POLICIES, LTPS } from './attendance-policy.mjs';
+import { policyLabel, weightLabel, LTPS } from './attendance-policy.mjs';
 import {
   attendance, attendanceTone, decimal, formatNumber as score, progress, simulateAttendance,
   simulateWeightedAttendance, weightedClassTargets,
@@ -8,21 +8,8 @@ import { upcomingAttendanceClasses } from './timetable.mjs';
 
 const hasPercentage = (value) => value !== null && value !== undefined;
 const percent = (value) => hasPercentage(value) ? `${score(value)}%` : '—';
-const weightLabel = (weight) => weight == null ? '—' : `${Number(weight) * 100}%`;
 const recordKey = (record) => JSON.stringify([record.component, record.section, record.from_date, record.erp_year,
   record.erp_semester, record.attended, record.conducted, record.absent, record.tcbr, record.reported_percentage]);
-
-export function policyLabel(policy, profile) {
-  const appliedPolicy = policy ?? ATTENDANCE_POLICIES[1];
-  const missingDepartment = !String(profile?.department ?? '').trim()
-    || /^(UNKNOWN(?: DEPARTMENT)?|DEPARTMENT UNAVAILABLE|UNAVAILABLE(?: FROM ERP)?|NOT AVAILABLE|NOT DETECTED)$/i
-      .test(String(profile.department).trim());
-  const label = appliedPolicy.id === 'klvza-cse-1' ? 'CSE-1 LTPS' : 'Standard LTPS';
-  const fallback = appliedPolicy.id !== 'klvza-cse-1' && missingDepartment ? ' (Default)' : '';
-  const weights = Object.keys(LTPS)
-    .map((type) => `${LTPS[type]} ${weightLabel(appliedPolicy.weights[type])}`).join(' · ');
-  return `${label}${fallback} · Application-configured · ${weights}`;
-}
 
 function AttendanceStats({ stats, target, conducted }) {
   if (!stats) return <p className="muted">Provide a valid target and counts with attended classes at most the number conducted.</p>;

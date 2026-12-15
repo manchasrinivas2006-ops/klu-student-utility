@@ -27,6 +27,18 @@ The portal makes common student tasks easier to reach:
 - Browser local storage for preferences and cached academic records.
 - Google Analytics integration when configured.
 
+## KL LMS deadlines
+
+Select **Connect KL LMS** at sign-in or on Today. The LMS uses the University ID and a separately entered LMS password. ERP sign-in still works if the LMS declines access.
+
+The LMS panel follows both Academic period selectors immediately. A course must identify a matching year and semester in its Moodle name, for example `2026-2027 ODD SEMESTER` for `2026-27 · Odd Sem`. Courses with missing or ambiguous periods are hidden. Unavailable work and unverified submissions appear separately from the pending count.
+
+The Vercel function in `api/lms.js` uses the KL Moodle mobile service and its calendar action timeline. The same handler runs in Vite dev and preview on localhost. Deploy the function together with the frontend over HTTPS. A static copy of `dist` alone cannot connect to Moodle.
+
+The dashboard detects HA and ALM from activity names, displays deadlines in IST, and refreshes every five minutes while visible. If the timeline request fails, it tries the student's course assignments and quizzes. To limit load it checks up to 32 submission and attempt records per refresh, prioritizing upcoming deadlines. Unconfirmed activities appear separately. The timeline can omit activities without dates, closed quizzes and tasks whose instructors have not configured timeline events. Use **Open LMS** to check course pages or submit work.
+
+The LMS password is used only for the token request. The app splits the session between an encrypted HttpOnly cookie and a device key, with an eight-hour expiry. Disconnect removes access on this device. No Moodle administrator token is needed. Run `node --test tests/lms.test.mjs` for simulated Moodle checks.
+
 ## Technology
 
 - React 19

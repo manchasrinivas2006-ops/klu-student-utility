@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import axios from "axios";
+import { connectLms, lmsMessage } from "../student-space/lms";
 import { NeoButton, NeoField, NeoSelect } from "../NeoKit.jsx";
 import { saveCredentials, saveCookies } from "../../../utils/storage.js";
 import { getFormData, API_CONFIG, getCurrentAcademicYearOptions } from "../../config/api.js";
@@ -27,7 +28,10 @@ function readableError(message, status) {
  * On success the credentials, session and timetable are stored and
  * `onSuccess(responseData)` is called.
  */
-export default function LoginForm({ idPrefix = "np-login", submitLabel = "Log in", onSuccess, onError }) {
+export default function LoginForm({ idPrefix = "np-login", submitLabel = "Log in", onSuccess, onError, offerLms = false }) {
+  const [withLms, setWithLms] = useState(false);
+  const [lmsPassword, setLmsPassword] = useState("");
+  const [connecting, setConnecting] = useState(false);
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [semester, setSemester] = useState(() => {
@@ -53,6 +57,7 @@ export default function LoginForm({ idPrefix = "np-login", submitLabel = "Log in
       return;
     }
 
+    if (withLms && !lmsPassword) return fail("Enter your KL LMS password or uncheck Connect KL LMS.");
     setBusy(true);
     setError("");
     try {
@@ -69,6 +74,18 @@ export default function LoginForm({ idPrefix = "np-login", submitLabel = "Log in
       if (res.data.timetable) localStorage.setItem("timetable", JSON.stringify(res.data.timetable));
       localStorage.setItem("semester", semester);
       localStorage.setItem("academicYear", academicYear);
+      sessionStorage.removeItem("lmsLoginError");
+      if (withLms) {
+        setConnecting(true);
+        try {
+          await connectLms(id, lmsPassword);
+        } catch (err) {
+          sessionStorage.setItem("lmsLoginError", lmsMessage(err.message));
+        } finally {
+          setConnecting(false);
+          setLmsPassword("");
+        }
+      }
       await onSuccess?.(res.data);
     } catch (err) {
       fail(readableError(err.response?.data?.detail || err.response?.data?.message, err.response?.status));
@@ -122,9 +139,21 @@ export default function LoginForm({ idPrefix = "np-login", submitLabel = "Log in
         </NeoSelect>
       </div>
 
+      {offerLms && <div className="lms-option">
+        <label><input type="checkbox" checked={withLms} disabled={busy}
+          onChange={e => { setWithLms(e.target.checked); setLmsPassword(""); }} />
+          Connect KL LMS for HA and ALM deadlines (optional)
+        </label>
+        {withLms && <>
+          <NeoField id={idPrefix + "-lms"} label="KL LMS password" type="password"
+            placeholder="Your LMS password" autoComplete="off" value={lmsPassword}
+            onChange={e => setLmsPassword(e.target.value)} />
+          <p className="np-formnote">We send your University ID and LMS password through this app to KL LMS. Only the LMS session is saved for up to 8 hours.</p>
+        </>}
+      </div>}
       {error && <p className="np-formerror" role="alert">{error}</p>}
 
-      <NeoButton loading={busy} loadingText="Logging in…">
+      <NeoButton loading={busy} loadingText={connecting ? "Connecting KL LMS…" : "Logging in…"}>
         {submitLabel}
       </NeoButton>
 

@@ -1,23 +1,23 @@
-.public-page { min-height: 100vh; background: #f7f8fb; color: #172033; font-family: Inter, "Segoe UI", sans-serif; }
+.public-page { min-height: 100vh; background: #f2f5fc; color: #172033; font-family: Inter, "Segoe UI", sans-serif; }
 .public-header { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 68px; padding: 10px max(20px, calc((100vw - 1180px) / 2)); border-bottom: 1px solid #dfe5ef; background: rgba(255,255,255,.96); }
 .public-brand { display: flex; align-items: center; gap: 10px; color: #172033; text-decoration: none; }
-.public-brand > span { display: grid; width: 38px; height: 38px; place-items: center; border-radius: 10px; background: #4f46e5; color: #fff; font-weight: 800; }
+.public-brand > span { display: grid; width: 38px; height: 38px; place-items: center; border-radius: 10px; background: #4958c8; color: #fff; font-weight: 800; }
 .public-brand strong { font-size: 15px; }
 .public-nav { display: flex; gap: 4px; align-items: center; overflow-x: auto; }
 .public-nav a { padding: 9px 10px; border-radius: 8px; color: #475569; font-size: 14px; font-weight: 700; text-decoration: none; white-space: nowrap; }
 .public-nav a:hover, .public-nav a.active { background: #eef2ff; color: #3730a3; }
 .public-container { max-width: 980px; margin: 0 auto; padding: 56px 20px 72px; }
-.public-hero { margin-bottom: 32px; padding-bottom: 24px; border-bottom: 1px solid #dde3ed; }
-.public-hero h1 { max-width: 760px; margin: 0 0 12px; color: #111827; font-size: clamp(34px, 6vw, 56px); line-height: 1.05; }
+.public-hero { margin-bottom: 32px; padding-bottom: 24px; border-bottom: 1px solid #d5def2; }
+.public-hero h1 { max-width: 760px; letter-spacing: -.04em; margin: 0 0 12px; color: #111827; font-size: clamp(34px, 6vw, 56px); line-height: 1.05; }
 .public-hero p { max-width: 720px; margin: 0; color: #64748b; font-size: 18px; line-height: 1.65; }
 .public-content { font-size: 16px; line-height: 1.75; }
 .public-content h2 { margin: 32px 0 10px; color: #111827; font-size: 24px; }
 .public-content h3 { margin: 22px 0 8px; color: #1e293b; font-size: 18px; }
 .public-content p, .public-content li { color: #475569; }
 .public-content a { color: #4338ca; }
-.public-callout { margin: 8px 0 28px; padding: 24px; border: 1px solid #c7d2fe; border-radius: 14px; background: #eef2ff; }
+.public-callout { margin: 8px 0 28px; padding: 24px; border: 1px solid #c7d2fe; border-radius: 14px; background: linear-gradient(110deg,#e5eaff,#f3edff); }
 .public-callout h2 { margin-top: 0; }
-.public-button, .calculator-actions button, .public-form button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; border: 0; border-radius: 9px; background: #4f46e5; color: #fff !important; font-weight: 750; text-decoration: none; cursor: pointer; }
+.public-button, .calculator-actions button, .public-form button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; border: 0; border-radius: 9px; background: #4958c8; color: #fff !important; font-weight: 750; text-decoration: none; cursor: pointer; }
 .public-button { padding: 0 16px; }
 .public-calculator { margin: 28px 0; padding: 24px; border: 1px solid #dde3ed; border-radius: 14px; background: #fff; box-shadow: 0 10px 30px rgba(15,23,42,.05); }
 .calculator-grid { display: grid; gap: 12px; }

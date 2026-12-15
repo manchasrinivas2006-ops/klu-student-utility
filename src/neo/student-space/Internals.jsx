@@ -41,7 +41,7 @@ function AssessmentTable({ rows }) {
   </table>;
 }
 
-function CourseInternals({ course, rows, total, subjectStyle }) {
+function CourseInternals({ course, rows, total }) {
   return <details className="course-card">
     <summary className="course-heading">
       <span className="course-title"><span className="badge code">{course.code}</span><strong>{course.name || course.code}</strong>

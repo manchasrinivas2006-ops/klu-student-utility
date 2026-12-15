@@ -279,7 +279,7 @@ export function simulateAttendance(attendedText, conductedText, target, remainin
   const take = futureAttended === '' ? 0n : integer(futureAttended);
   const skip = futureMissed === '' ? 0n : integer(futureMissed);
   const remaining = integer(remainingText);
-  if ([attended, conducted, take, skip].includes(null)) return null;
+  if ([attended, conducted, take, skip].includes(null) || attended > conducted) return null;
   const planned = take + skip;
   if (remaining !== null && planned > remaining) return { beyondSchedule: true };
   return attendance(attended + take, conducted + planned, target, remaining === null ? null : remaining - planned);
